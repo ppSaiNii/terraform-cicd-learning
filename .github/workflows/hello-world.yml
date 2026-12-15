@@ -7,15 +7,24 @@ on:
       - main
 
 jobs:
-  first-job:
+  environment-check:
+    name: Check Runner Environment
     runs-on: ubuntu-latest
 
     steps:
-      - name: Welcome message
-        run: echo "Hello! My first GitHub Actions workflow is running."
+      - name: Display operating system
+        run: uname -a
 
-      - name: Show current date
+      - name: Display working directory
+        run: pwd
+
+  system-check:
+    name: Check System Information
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display current date
         run: date
 
-      - name: Show runner operating system
-        run: uname -a
+      - name: Display available disk space
+        run: df -h
