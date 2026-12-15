@@ -28,3 +28,12 @@ jobs:
 
       - name: Display available disk space
         run: df -h
+
+  final-check:
+    name: Final Verification
+    runs-on: ubuntu-latest
+    needs: [environment-check, system-check]
+
+    steps:
+      - name: Confirm previous jobs completed
+        run: echo "Both previous jobs completed successfully!"
