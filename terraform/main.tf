@@ -1,5 +1,5 @@
 resource "aws_s3_bucket" "cicd_demo" {
-  bucket = "terraform-cicd-demo-2026-ppsa"
+   bucket = "terraform-cicd-demo-2026-ppsa"
 
   tags = {
     Name        = "Terraform CI/CD Demo"
