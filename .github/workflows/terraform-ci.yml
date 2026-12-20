@@ -10,14 +10,28 @@ on:
     branches:
       - main
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   terraform-checks:
+  
     name: Terraform Format, Validate and Plan
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::638583998407:role/GitHubActionsTerraformRole
+          aws-region: eu-north-1
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
 
       - name: Install Terraform
         uses: hashicorp/setup-terraform@v3
@@ -27,7 +41,7 @@ jobs:
         working-directory: ./terraform
 
       - name: Initialise Terraform
-        run: terraform init -backend=false
+        run: terraform init
         working-directory: ./terraform
 
       - name: Validate Terraform
@@ -36,4 +50,9 @@ jobs:
 
       - name: Generate Terraform plan
         run: terraform plan -input=false -no-color
+        working-directory: ./terraform
+
+      - name: Apply Terraform changes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: terraform apply -auto-approve -input=false -no-color
         working-directory: ./terraform
