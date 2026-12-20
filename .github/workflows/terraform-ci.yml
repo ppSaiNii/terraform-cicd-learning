@@ -40,7 +40,7 @@ jobs:
         working-directory: ./terraform
 
       - name: Initialise Terraform
-        run: terraform init -backend=false
+        run: terraform init
         working-directory: ./terraform
 
       - name: Validate Terraform
