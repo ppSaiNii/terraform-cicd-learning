@@ -16,6 +16,7 @@ permissions:
 
 jobs:
   terraform-checks:
+  
     name: Terraform Format, Validate and Plan
     runs-on: ubuntu-latest
 
@@ -49,4 +50,9 @@ jobs:
 
       - name: Generate Terraform plan
         run: terraform plan -input=false -no-color
+        working-directory: ./terraform
+
+      - name: Apply Terraform changes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: terraform apply -auto-approve -input=false -no-color
         working-directory: ./terraform
